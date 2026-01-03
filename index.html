@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Guess the Number Game</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background: #ece9f7;
+                text-align: center;
+                padding: 45px;
+            }
+            #container {
+                background: #ece9f7;
+                border-radius: 12px;
+                box-shadow: 0 2px 8px #aaa;
+                width: 350px;
+                padding: 30px;
+                margin: 60px auto 0 auto;
+            }
+            input[type="number"] {
+                width: 90px;
+                padding: 8px;
+                font-size: 1rem;
+                border-radius: 6px;
+                border: 1px solid #bbb;
+                margin: 10px 0;
+            }
+            button {
+                padding: 8px 18px;
+                font-size: 1rem;
+                border-radius: 6px;
+                background: rgb(54, 54, 146);
+                color: #fff;
+                border: none;
+                cursor: pointer;
+            }
+            button:hover {
+                background: #1a06ca;
+            }
+            .message {
+                margin: 18px 0;
+                font-size: 1.08rem;
+                color: #333;
+                min-height: 22px;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="container">
+            <h2>Guess the Number</h2>
+            <p>Choose a number between <b>1 and 100</b>.</p>
+            <input type="number" id="guessInput" min="1" max="100" placeholder="Enter guess"/>
+            <button onclick="checkGuess()">Guess</button>
+            <div class="message" id="message"></div>
+            <div id="attemps"></div>
+            <button onclick="resetGame()" style="display:none; margin-top:15px;" id="resetBtn">Play Again</button>
+        </div>
+        <script>
+            let numberToGuess, attempts;
+            const messageDiv = document.getElementById('message');
+            const attemptsDiv = document.getElementById('attempts');
+            const resetBtn = document.getElementById('resetBtn');
+            const guessInput = document.getElementById('guessInput');
+
+            function newNumber() {
+                numberToGuess = Math.floor(Math.random() * 100) + 1;
+                attempts = 0;
+                messageDiv.textContent = '';
+                attemptsDiv.textContent = '';
+                guessInput.value = '';
+                guessInput.disabled = false;
+                resetBtn.style.display = 'none';
+            }
+
+            function checkGuess() {
+                const guess = parseInt(guessInput.value, 10);
+                if (isNaN(guess) || guess < 1 || guess > 100) {
+                    messageDiv.textContent = "Please enter a number between 1 and 100.";
+                    return;
+                }
+                attempts++;
+                if (guess < numberToGuess) {
+                    messageDiv.textContent = "Too low! Try again.";
+                } else if (guess > numberToGuess) {
+                    messageDiv.textContent = "Too high! Try again.";
+                } else {
+                    messageDiv.textContent = ` Correct! The number was ${numberToGuess}.`;
+                    attemptsDiv.textContent = `Attempts: ${attempts}`;
+                    guessInput.disabled = true;
+                    resetBtn.style.display = 'inline-block';
+                }
+                guessInput.value = '';
+            }
+                function resetGame() {
+                    newNumber();
+                }
+
+                //Initialize the game on load
+                newNumber();
+
+                //Allow Enter key to submit guess
+                guessInput.addEventListener('keypress', function(e) {
+                    if(e.key === 'Enter') checkGuess();
+                });
+        </script>
+    </body>
+        </div>
+    </body>
+</html>
